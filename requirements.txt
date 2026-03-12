@@ -1,0 +1,61 @@
+# ============================================================
+# SWGOH Bot - Dependencies
+# Python 3.14 compatible (tested with 3.14.2)
+# ============================================================
+
+# --- Telegram Bot ---
+# 3.26.0 is latest; works with Python 3.10+
+aiogram==3.26.0
+
+# aiogram pulls aiohttp; 3.12+ confirmed ✓ on Python 3.14
+aiohttp==3.12.0
+
+# --- Database ---
+# 0.31.0 added explicit Python 3.14 wheels (released Nov 2025)
+asyncpg==0.31.0
+
+# 2.0.41 unblocked greenlet auto-install for Python 3.14
+# Use [asyncio] extra so greenlet installs automatically
+sqlalchemy[asyncio]==2.0.41
+
+alembic==1.14.0
+
+# greenlet 3.2.0 ships explicit cp314 wheels
+greenlet==3.2.0
+
+# --- OpenAI ---
+openai==1.65.0
+
+# --- HTTP / Scraping ---
+# httpx is a transitive dep of openai; 0.28.x works on 3.14
+httpx==0.28.1
+
+beautifulsoup4==4.12.3
+
+# Brotli-декодер для aiohttp — нужен потому что swgoh.gg отдаёт br-сжатие
+Brotli==1.2.0
+
+# lxml 5.4.0+ ships cp314 wheels
+lxml==5.4.0
+
+# --- Retry logic (was MISSING from original requirements!) ---
+tenacity==9.0.0
+
+# --- Config ---
+# pydantic 2.12.0 added first-class Python 3.14 support (PEP 649/749)
+# pydantic 2.10.3 had NO cp314 wheels → root cause of original conflict
+pydantic==2.12.4
+
+python-dotenv==1.0.1
+
+# pydantic-settings must track pydantic major version
+pydantic-settings==2.8.0
+
+# --- Dev / Testing ---
+pytest==8.3.4
+# 0.25.x supports Python 3.14 and asyncio_mode = auto
+pytest-asyncio==0.25.3
+pytest-mock==3.14.0
+aioresponses==0.7.7
+# SQLite-драйвер для in-memory БД в тестах (без Postgres/Docker)
+aiosqlite==0.20.0
